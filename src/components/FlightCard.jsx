@@ -1,23 +1,35 @@
-function FlightCard({ flight, onSelect }) {
-    return (
-      <div className="bg-gray-800 border border-gray-700 rounded-lg p-6 hover:border-gray-500 transition">
-        <h3 className="text-xl font-semibold text-white mb-2">
-          {flight.from} → {flight.to}
+import { motion } from "framer-motion";
+
+export default function FlightCard({ flight, onSelect }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
+      className="card p-6 flex justify-between items-center"
+    >
+      {/* Flight Info */}
+      <div>
+        <h3 className="text-lg font-semibold text-gray-800 mb-1">
+          {flight.from_city} → {flight.to_city}
         </h3>
-  
-        <p className="text-gray-400 text-sm">
+
+        <p className="text-sm text-muted">
           Departure: {flight.departure_time}
         </p>
-  
-        <button
-          onClick={() => onSelect(flight.id)}
-          className="mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded"
-        >
-          View Seats
-        </button>
+
+        <p className="mt-1 text-blue-600 font-bold">
+          ₹ {flight.price}
+        </p>
       </div>
-    );
-  }
-  
-  export default FlightCard;
-  
+
+      {/* Action */}
+      <button
+        onClick={() => onSelect(flight.id)}
+        className="btn-primary"
+      >
+        View Seats
+      </button>
+    </motion.div>
+  );
+}
